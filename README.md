@@ -21,3 +21,11 @@ python3 -m http.server 3031
 ```
 
 然后访问 `http://127.0.0.1:3031`。
+
+## iOS App
+
+SwiftUI 版本位于 `ios/WeishenmeApp.xcodeproj`，使用 Xcode 打开后选择 iPhone 模拟器运行。
+
+```bash
+xcodebuild -project ios/WeishenmeApp.xcodeproj -scheme WeishenmeApp -destination 'generic/platform=iOS Simulator' build
+```

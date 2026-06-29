@@ -3,21 +3,21 @@ const types = {
     index: 0,
     prefix: "为什么",
     suffix: "？",
-    sample: "我总是拖延重要的事",
+    sample: "",
     hint: "原因不是一个点，而是一条会互相增强的链。",
   },
   whatif: {
     index: 1,
     prefix: "如果",
     suffix: "呢？",
-    sample: "我先做最小版本",
+    sample: "",
     hint: "把 A 与 B 放到同一张桌面上比较。",
   },
   how: {
     index: 2,
     prefix: "怎么做",
     suffix: "？",
-    sample: "把想法落地成产品",
+    sample: "",
     hint: "找到关键要素，再把它们排成行动顺序。",
   },
 };
@@ -70,7 +70,7 @@ function escapeHtml(value) {
 }
 
 function buildQuestion() {
-  const text = questionInput.value.trim() || types[activeType].sample;
+  const text = questionInput.value.trim();
   return {
     raw: text,
     safe: escapeHtml(text),
@@ -172,6 +172,10 @@ function renderHow(question) {
 
 function runAnalysis() {
   const question = buildQuestion();
+  if (!question.raw) {
+    questionInput.focus();
+    return;
+  }
   questionCard.classList.remove("is-flipped");
 
   window.setTimeout(() => {
