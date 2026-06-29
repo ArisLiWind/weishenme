@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>为什么</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="side-panel notifications-panel" aria-label="通知">
+        <div class="panel-topline">
+          <button class="icon-button" aria-label="菜单">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+          <p class="panel-kicker">Notifications</p>
+        </div>
+
+        <section class="panel-section">
+          <h2>左侧通知</h2>
+          <article class="notice active">
+            <span class="notice-dot"></span>
+            <div>
+              <strong>新的思考模板</strong>
+              <p>“如果呢”现在支持 A/B 结果对比。</p>
+            </div>
+          </article>
+          <article class="notice">
+            <span class="notice-dot soft"></span>
+            <div>
+              <strong>今日问题</strong>
+              <p>为什么计划总在最后一天变形？</p>
+            </div>
+          </article>
+          <article class="notice">
+            <span class="notice-dot green"></span>
+            <div>
+              <strong>分析完成</strong>
+              <p>3 条原因链已保存到你的答案书。</p>
+            </div>
+          </article>
+        </section>
+      </aside>
+
+      <section class="question-stage" aria-label="提问">
+        <header class="stage-header">
+          <div>
+            <p class="eyebrow">Answer Book</p>
+            <h1>为什么</h1>
+          </div>
+          <div class="signal-stack" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </header>
+
+        <section class="prompt-composer">
+          <div class="type-slider" role="tablist" aria-label="问题类型">
+            <button class="type-option is-active" type="button" data-type="why" role="tab" aria-selected="true">为什么</button>
+            <button class="type-option" type="button" data-type="whatif" role="tab" aria-selected="false">如果呢</button>
+            <button class="type-option" type="button" data-type="how" role="tab" aria-selected="false">怎么做</button>
+            <span class="slider-thumb" aria-hidden="true"></span>
+          </div>
+
+          <div class="question-line" aria-live="polite">
+            <span id="prefixText">为什么</span>
+            <input id="questionInput" type="text" maxlength="38" value="我总是拖延重要的事" aria-label="填写问题内容" />
+            <span id="suffixText">？</span>
+          </div>
+
+          <button class="confirm-button" type="button" id="confirmButton">确认分析</button>
+        </section>
+
+        <section class="flip-space">
+          <article class="question-card" id="questionCard">
+            <div class="card-face card-front">
+              <div class="question-mark">?</div>
+              <p id="frontHint">写下一个真实问题，然后让卡片反转。</p>
+            </div>
+            <div class="card-face card-back" id="analysisBack">
+              <div class="analysis-empty">
+                <span>?</span>
+                <p>等待你的问题</p>
+              </div>
+            </div>
+          </article>
+        </section>
+      </section>
+
+      <aside class="side-panel user-panel" aria-label="用户">
+        <div class="avatar-card">
+          <div class="avatar">为</div>
+          <div>
+            <p class="panel-kicker">User</p>
+            <h2>你的答案书</h2>
+          </div>
+        </div>
+
+        <section class="panel-section">
+          <h2>右侧用户</h2>
+          <div class="metric-row">
+            <span>本周提问</span>
+            <strong>18</strong>
+          </div>
+          <div class="metric-row">
+            <span>已保存分析</span>
+            <strong>42</strong>
+          </div>
+          <div class="metric-row">
+            <span>连续思考</span>
+            <strong>7 天</strong>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <h2>最近主题</h2>
+          <div class="tag-cloud">
+            <span>学习</span>
+            <span>职业</span>
+            <span>关系</span>
+            <span>选择</span>
+          </div>
+        </section>
+      </aside>
+
+      <nav class="bottom-bar" aria-label="底部栏">
+        <button class="nav-item" type="button" data-view="notifications">
+          <span class="nav-icon bell"></span>
+          <span>Notifications</span>
+        </button>
+        <button class="nav-item primary is-active" type="button" data-view="home">
+          <span class="nav-orb">?</span>
+          <span>Home</span>
+        </button>
+        <button class="nav-item" type="button" data-view="user">
+          <span class="nav-icon user"></span>
+          <span>User</span>
+        </button>
+      </nav>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
